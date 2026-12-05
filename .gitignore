@@ -1,0 +1,36 @@
+# Frontend
+node_modules/
+dist/
+.env
+.env.local
+
+# Existing Node backend secrets and uploads
+backend/.env
+backend/uploads/
+
+# Spring Boot
+fiit-jobs/target/
+fiit-jobs/.mvn/wrapper/maven-wrapper.jar
+fiit-jobs/src/main/resources/application.properties
+fiit-jobs/.idea/
+fiit-jobs/*.iml
+
+# Java build files
+**/target/
+*.class
+*.jar
+*.war
+
+# Logs and test artifacts
+*.log
+login-test-output.txt
+browser-login.spec.js
+e2e-admin-login.spec.js
+playwright-report/
+test-results/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

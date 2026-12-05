@@ -1,0 +1,62 @@
+/* SEARCH BAR */
+.search-bar { display: flex; gap: 10px; padding: 10px; background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow); border: 1px solid var(--border); max-width: 760px; }
+.search-field { flex: 1; display: flex; align-items: center; gap: 10px; padding: 0 14px; color: var(--muted); border-radius: var(--radius-sm); }
+.search-field:focus-within { background: var(--primary-light); color: var(--primary); }
+.search-field input { width: 100%; border: none; outline: none; background: transparent; color: var(--text); padding: 12px 0; }
+.search-field + .search-field { border-left: 1px solid var(--border); }
+
+/* LISTING LAYOUT */
+.jobs-layout { display: grid; grid-template-columns: 270px 1fr; gap: 32px; align-items: start; }
+.filter-panel { position: sticky; top: 90px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; display: grid; gap: 8px; }
+.filter-panel h3 { margin-bottom: 8px; }
+.filter-panel label { font-size: 0.85rem; font-weight: 600; margin-top: 8px; }
+.filter-panel select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: #fff; color: var(--text); }
+.filter-panel .btn { margin-top: 16px; }
+.result-count { margin-bottom: 16px; }
+
+/* JOB CARDS */
+.job-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.job-list.single { grid-template-columns: 1fr; }
+.job-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; display: grid; gap: 16px; transition: box-shadow 0.2s, border-color 0.2s; }
+.job-card:hover { box-shadow: var(--shadow); border-color: #c7d2fe; }
+.job-card-top { display: flex; align-items: center; gap: 14px; }
+.job-card-title { flex: 1; min-width: 0; }
+.job-card-title h3 { font-size: 1.05rem; }
+.job-card-title p { font-size: 0.9rem; }
+.job-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: 0.9rem; }
+.job-meta li { display: flex; align-items: center; gap: 6px; }
+.job-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid var(--border); }
+.posted { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 0.85rem; }
+.job-card-actions { display: flex; gap: 8px; }
+.job-card-actions .btn { padding: 8px 16px; font-size: 0.92rem; }
+
+/* JOB DETAILS */
+.back-link { display: inline-block; color: #c7d2fe; margin-bottom: 20px; font-size: 0.9rem; }
+.details-title { display: flex; align-items: center; gap: 18px; }
+.details-title h1 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+.details-title p { margin: 4px 0 0; }
+.details-layout { display: grid; grid-template-columns: 1fr 340px; gap: 40px; align-items: start; }
+.details-main h2 { margin-top: 32px; font-size: 1.35rem; }
+.details-main h2:first-child { margin-top: 0; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.details-side { display: grid; gap: 20px; position: sticky; top: 90px; }
+.side-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); }
+.side-card h3 { margin-bottom: 12px; }
+.side-card .btn { width: 100%; margin-top: 8px; }
+.summary-list { display: grid; gap: 14px; margin-bottom: 16px; }
+.summary-list li { display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 8px; color: var(--primary); }
+.summary-list span { color: var(--muted); }
+.summary-list strong { color: var(--navy); text-align: right; font-size: 0.92rem; }
+.related-title { margin-bottom: 24px; }
+
+@media (max-width: 992px) {
+  .jobs-layout, .details-layout { grid-template-columns: 1fr; }
+  .filter-panel, .details-side { position: static; }
+  .job-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .search-bar { flex-direction: column; }
+  .search-field + .search-field { border-left: none; border-top: 1px solid var(--border); }
+  .job-card-actions { width: 100%; }
+  .job-card-actions .btn { flex: 1; }
+}
