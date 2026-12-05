@@ -19,6 +19,7 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import com.fiitjobs.fiit_jobs.security.JwtAuthenticationFilter;
+import jakarta.servlet.DispatcherType;
 
 @Configuration
 @EnableWebSecurity
@@ -52,8 +53,13 @@ public class SecurityConfig {
                 })
             )
             .authorizeHttpRequests(auth -> auth
+                // Let the original request's exception handler render its real API error.
+                // Without this, an ERROR dispatch loses the JWT context and turns 4xx
+                // validation responses into a misleading 401 response.
+                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/health", "/api/jobs/**", "/api/courses/**", "/api/services/**", "/api/settings/**").permitAll()
                 .requestMatchers("/api/auth/**").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/enquiries").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/jobs/**", "/api/courses/**", "/api/services/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/api/jobs/**", "/api/courses/**", "/api/services/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/api/jobs/**", "/api/courses/**", "/api/services/**").hasRole("ADMIN")

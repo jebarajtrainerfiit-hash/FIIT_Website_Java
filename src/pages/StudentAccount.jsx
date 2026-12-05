@@ -22,8 +22,8 @@ function StudentAccount() {
     setProfile({
       fullName: user.fullName || "",
       phone: user.phone || "",
-      headline: user.profile?.headline || "",
-      location: user.profile?.location || "",
+      headline: user.headline || "",
+      location: user.location || "",
     });
     applicationService.my()
       .then((result) => setApplications(result.data || []))

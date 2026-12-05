@@ -9,6 +9,7 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
@@ -38,5 +39,13 @@ public class ApiExceptionHandler {
             "success", false,
             "message", "You do not have permission to access this resource."
         ));
+    }
+
+    @ExceptionHandler(MissingServletRequestPartException.class)
+    public ResponseEntity<Map<String, Object>> handleMissingUpload(MissingServletRequestPartException exception) {
+        String message = "resume".equals(exception.getRequestPartName())
+            ? "A resume file is required."
+            : "Required upload data is missing.";
+        return ResponseEntity.badRequest().body(Map.of("success", false, "message", message));
     }
 }

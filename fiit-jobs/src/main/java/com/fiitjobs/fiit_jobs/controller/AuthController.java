@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.fiitjobs.fiit_jobs.dto.AuthDtos.AuthResponse;
@@ -46,6 +47,13 @@ public class AuthController {
         }
         User user = authService.getByEmail(authentication.getName());
         return ResponseEntity.ok(Map.of("success", true, "data", Map.of("user", UserResponse.from(user))));
+    }
+
+    @PatchMapping("/me")
+    public ResponseEntity<Map<String, Object>> updateMe(@RequestBody Map<String, Object> updates, Authentication authentication) {
+        if (authentication == null) return ResponseEntity.status(401).body(Map.of("success", false, "message", "Unauthorized."));
+        User user = authService.updateProfile(authentication.getName(), updates);
+        return ResponseEntity.ok(Map.of("success", true, "message", "Profile updated.", "data", Map.of("user", UserResponse.from(user))));
     }
 
     @PostMapping("/logout")

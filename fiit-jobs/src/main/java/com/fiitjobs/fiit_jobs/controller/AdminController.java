@@ -19,6 +19,8 @@ import com.fiitjobs.fiit_jobs.entity.User;
 import com.fiitjobs.fiit_jobs.repository.CourseRepository;
 import com.fiitjobs.fiit_jobs.repository.JobRepository;
 import com.fiitjobs.fiit_jobs.repository.UserRepository;
+import com.fiitjobs.fiit_jobs.repository.ApplicationRepository;
+import com.fiitjobs.fiit_jobs.repository.EnquiryRepository;
 
 @RestController
 @RequestMapping("/api/admin")
@@ -28,11 +30,15 @@ public class AdminController {
     private final UserRepository userRepository;
     private final JobRepository jobRepository;
     private final CourseRepository courseRepository;
+    private final ApplicationRepository applicationRepository;
+    private final EnquiryRepository enquiryRepository;
 
-    public AdminController(UserRepository userRepository, JobRepository jobRepository, CourseRepository courseRepository) {
+    public AdminController(UserRepository userRepository, JobRepository jobRepository, CourseRepository courseRepository, ApplicationRepository applicationRepository, EnquiryRepository enquiryRepository) {
         this.userRepository = userRepository;
         this.jobRepository = jobRepository;
         this.courseRepository = courseRepository;
+        this.applicationRepository = applicationRepository;
+        this.enquiryRepository = enquiryRepository;
     }
 
     @GetMapping("/dashboard/stats")
@@ -49,12 +55,12 @@ public class AdminController {
                 "jobSeekers", students,
                 "totalJobs", totalJobs,
                 "activeJobs", activeJobs,
-                "totalApplications", 0,
-                "pendingApplications", 0,
+                "totalApplications", applicationRepository.count(),
+                "pendingApplications", applicationRepository.countByStatusIn(List.of("Applied", "Under Review")),
                 "totalCourses", courseRepository.count(),
-                "courseEnquiries", 0,
-                "serviceEnquiries", 0,
-                "successfulPlacements", 0
+                "courseEnquiries", enquiryRepository.findByType("course").size(),
+                "serviceEnquiries", enquiryRepository.findByType("service").size(),
+                "successfulPlacements", applicationRepository.countByStatus("Selected")
             )
         );
     }
@@ -66,10 +72,10 @@ public class AdminController {
         return Map.of(
             "success", true,
             "data", Map.of(
-                "applications", List.of(),
+                "applications", applicationRepository.findAll(Sort.by(Sort.Direction.DESC, "createdAt")).stream().limit(5).toList(),
                 "users", users,
                 "jobs", jobs,
-                "enquiries", List.of()
+                "enquiries", enquiryRepository.findAll(Sort.by(Sort.Direction.DESC, "createdAt")).stream().limit(5).toList()
             )
         );
     }

@@ -12,6 +12,7 @@ import com.fiitjobs.fiit_jobs.dto.AuthDtos.UserResponse;
 import com.fiitjobs.fiit_jobs.entity.User;
 import com.fiitjobs.fiit_jobs.repository.UserRepository;
 import com.fiitjobs.fiit_jobs.security.JwtService;
+import java.util.Map;
 
 @Service
 public class AuthService {
@@ -82,5 +83,20 @@ public class AuthService {
     public User getByEmail(String email) {
         return userRepository.findByEmail(email)
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not found."));
+    }
+
+    public User updateProfile(String email, Map<String, Object> updates) {
+        User user = getByEmail(email);
+        Object fullName = updates.get("fullName");
+        Object phone = updates.get("phone");
+        if (fullName instanceof String value && !value.trim().isEmpty()) user.setFullName(value.trim());
+        if (phone instanceof String value) user.setPhone(value.trim());
+        Object profile = updates.get("profile");
+        if (profile instanceof Map<?, ?> values) {
+            Object headline = values.get("headline"); Object location = values.get("location");
+            if (headline instanceof String value) user.setHeadline(value.trim());
+            if (location instanceof String value) user.setLocation(value.trim());
+        }
+        return userRepository.save(user);
     }
 }

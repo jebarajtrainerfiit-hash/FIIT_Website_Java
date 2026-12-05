@@ -6,6 +6,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -36,6 +37,7 @@ public class User {
 
     private String phone;
 
+    @JsonIgnore
     @Column(nullable = false)
     private String password;
 
@@ -44,6 +46,10 @@ public class User {
     private Role role = Role.STUDENT;
 
     private String profileImage;
+
+    private String headline;
+
+    private String location;
 
     @Column(name = "is_active", nullable = false)
     private boolean active = true;
