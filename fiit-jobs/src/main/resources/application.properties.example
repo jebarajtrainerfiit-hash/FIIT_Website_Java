@@ -1,5 +1,5 @@
 spring.application.name=fiit-jobs
-server.port=8080
+server.port=8081
 
 spring.datasource.url=jdbc:mysql://localhost:3306/fiit_jobs?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
 spring.datasource.username=YOUR_MYSQL_USERNAME
